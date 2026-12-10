@@ -1,4 +1,4 @@
-const { climbingInsertionSort, classicInsertionSort } = require('../src/sort.js');
+const { climbingInsertionSort, classicInsertionSort } = require('../sort.js');
 
 function makeArray(n, kind) {
   const a = Array.from({ length: n }, (_, i) => i);
