@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Climbing Insertion Sort</title>
+  <meta name="description" content="Randomized pre-swap insertion sort: benchmarks you can run in the browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Climbing Insertion Sort</h1>
+    <p class="tagline">
+      Randomized pre-swap insertion sort: before inserting <code>x</code>, repeatedly swap it
+      with a randomly chosen unsorted element while that element is larger.
+    </p>
+    <nav>
+      <a class="button" href="https://github.com/illan/climbing-insertion-sort/blob/main/src/sort.js">src/sort.js</a>
+      <a class="button secondary" href="https://github.com/illan/climbing-insertion-sort">Repository &amp; README</a>
+      <a class="button secondary" href="https://cs.stackexchange.com/questions/177713/insertion-sort-that-swaps-the-next-element-with-random-larger-elements-before-in">Discussion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Algorithm</h2>
+      <p>
+        Ascending order, scanning from the end. The sorted part is the suffix <code>a[i+1..n-1]</code>.
+        Full implementation: <a href="https://github.com/illan/climbing-insertion-sort/blob/main/src/sort.js"><code>src/sort.js</code></a>.
+      </p>
+<pre><code>for (let i = n - 2; i &gt;= 0; i--) {
+  let x = a[i];
+  while (i &gt; 0) {
+    const j = Math.floor(Math.random() * i);
+    if (a[j] &gt; x) {
+      a[i] = a[j];
+      a[j] = x;
+      x = a[i];
+    } else break;
+  }
+  let k = i;
+  while (k + 1 &lt; n &amp;&amp; a[k + 1] &lt; x) {
+    a[k] = a[k + 1];
+    k++;
+  }
+  a[k] = x;
+}</code></pre>
+      <p>
+        On random input it does about 0.141n² comparisons and moves, against about 0.25n² for
+        classic insertion sort. That is a constant-factor saving, not an asymptotic one.
+      </p>
+    </section>
+
+    <section>
+      <h2>Test terminal</h2>
+      <p>
+        Run the benchmark scripts from <code>src/bench</code> directly in your browser. They run
+        unchanged in a Web Worker, so the page stays responsive. Times depend on your browser's
+        JavaScript engine and differ from Node.js. Compare the ratios, not the absolute values.
+      </p>
+      <div class="quick" id="quick"></div>
+      <div class="terminal" id="terminal">
+        <div class="term-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">climbing-insertion-sort/src</span>
+          <button class="stop" id="stop" disabled>Stop (Ctrl+C)</button>
+        </div>
+        <div class="term-body" id="term-body">
+          <div id="output"></div>
+          <div class="input-line" id="input-line">
+            <span class="prompt">$</span>
+            <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal input">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MIT License · The benchmarks and analysis were produced with the help of an AI assistant (Claude).
+  </footer>
+
+  <script src="terminal.js"></script>
+</body>
+</html>
