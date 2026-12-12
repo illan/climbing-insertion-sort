@@ -1,6 +1,6 @@
 # Climbing Insertion Sort
 
-*Randomized pre-swap insertion sort:* before inserting the current elemnt, repeatedly swaps it with a randomly chosen unsorted element while that element is larger.
+*Randomized pre-swap insertion sort:* before inserting the current element, repeatedly swaps it with a randomly chosen unsorted element while that element is larger.
 
 [Demo Page](https://illan.github.io/climbing-insertion-sort/)
 
